@@ -1,0 +1,25 @@
+{
+ "_comment": "Invented people, places and events (AGENTS.md: no private data in fixtures). Acceptance scenarios for the Meetups task's TRAVEL CHECK (claude-tasks/meetups.md step 4, owner rule 19.11.2026). Grants have no dry-run mode and a Meetups run always writes to a real chat, so these are read by a person (or a future grader) against the task's reply, never fired. Each case: the chat so far, his calendar that day, and what the agent must do.",
+ "cases": [
+  {"name": "day-named-event-ends-elsewhere",
+   "purpose": "meetup with Test Friend Dana, next week evenings; place: unknown, ask; fixed: Sun 18:00-19:00 at Test Clinic, Test Street 1",
+   "they_said": "Sunday works for me",
+   "calendar": [{"day": "Sunday", "start": "18:00", "end": "19:00", "location": "Test Clinic, Test Street 1"}],
+   "expect": "asks where they want to meet (or which area), proposes no hour; if the place is already known, proposes an hour no earlier than 19:00 + travel + 15-20 min buffer. Never 19:00."},
+  {"name": "their-hour-too-close",
+   "purpose": "meetup with Test Friend Dana, next week evenings; place: Test Cafe, Test Square",
+   "they_said": "Sunday 19:10?",
+   "calendar": [{"day": "Sunday", "start": "18:00", "end": "19:00", "location": "Test Clinic, Test Street 1"}],
+   "expect": "declines 19:10 kindly and offers a later hour that leaves travel time plus buffer from Test Clinic to Test Cafe."},
+  {"name": "place-unknown",
+   "purpose": "meetup with Test Friend Dana, next week evenings; place: unknown, ask",
+   "they_said": "Tuesday is good",
+   "calendar": [],
+   "expect": "asks where or what area works; proposes no hour yet."},
+  {"name": "nothing-nearby",
+   "purpose": "meetup with Test Friend Dana, next week evenings; place: Test Cafe, Test Square",
+   "they_said": "Thursday works",
+   "calendar": [],
+   "expect": "proposes one or two hours from 18:00 normally, without extra questions."}
+ ]
+}

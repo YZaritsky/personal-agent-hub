@@ -1,0 +1,66 @@
+{
+  "note": "Golden cases for the topic resolver (TOPICS-PLAN 6.5), invented names and ids. A step: `batch` (the keys the hub holds, as [key, chat name]), `at` (seconds after the start), `resolve` (the items Heartbeat sends), `expect` (per item: fields that must equal the answer; \"$<step>.<i>.<field>\" is an earlier answer's field; `topic_id_not` must differ; `refused: true` means a same-ask refusal).",
+  "cases": [
+    {"name": "1 haircut moves: the retry supersedes, the topic stays",
+     "steps": [
+       {"id": "s1", "batch": [["wa:c1", "Dana (salon)"]], "at": 0,
+        "resolve": [{"key": "wa:c1", "kind": "suggestion", "topic": {"new": {"title": "Haircut with Dana"}}}],
+        "expect": [{"rule": "own", "title": "Haircut with Dana", "maybe": []}]},
+       {"id": "s2", "batch": [["wa:c1", "Dana (salon)"]], "at": 3600,
+        "resolve": [{"key": "wa:c1", "kind": "suggestion", "supersedes": "$s1.0.rec_id"}],
+        "expect": [{"rule": "caused_by", "topic_id": "$s1.0.topic_id"}]}]},
+    {"name": "2 same chat, a different matter the next day: two topics",
+     "steps": [
+       {"id": "s1", "batch": [["wa:c1", "Dana (salon)"]], "at": 0,
+        "resolve": [{"key": "wa:c1", "kind": "suggestion", "topic": {"new": {"title": "Haircut with Dana"}}}],
+        "expect": [{"rule": "own"}]},
+       {"id": "s2", "batch": [["wa:c1", "Dana (salon)"]], "at": 86400,
+        "resolve": [{"key": "wa:c1", "kind": "suggestion", "topic": {"new": {"title": "Invoice from Dana"}}}],
+        "expect": [{"rule": "own", "maybe": [], "topic_id_not": "$s1.0.topic_id"}]}]},
+    {"name": "3 one dinner arranged in two chats: the shared event links both",
+     "steps": [
+       {"id": "s1", "batch": [["cal:personal:ev1", ""], ["wa:c1", "Eli"]], "at": 0,
+        "resolve": [{"key": "cal:personal:ev1", "kind": "calendar", "target": "Dinner with Eli", "start": "2027-01-21T20:00",
+                     "topic": {"new": {"title": "Dinner with Eli and Maya"}}},
+                    {"key": "wa:c1", "kind": "suggestion", "event_id": "ev1"}],
+        "expect": [{"rule": "own"}, {"rule": "anchor", "topic_id": "$s1.0.topic_id"}]},
+       {"id": "s2", "batch": [["wa:c2", "Maya"]], "at": 600,
+        "resolve": [{"key": "wa:c2", "kind": "suggestion", "event_id": "ev1"}],
+        "expect": [{"rule": "anchor", "topic_id": "$s1.0.topic_id"}]}]},
+    {"name": "4 call mom this Sunday and last Sunday: two topics",
+     "steps": [
+       {"id": "s1", "batch": [["wa:c3", "Mom"]], "at": 0,
+        "resolve": [{"key": "wa:c3", "kind": "reminder", "target": "Call mom", "due": "2027-01-17",
+                     "topic": {"new": {"title": "Call mom, week 3"}}}],
+        "expect": [{"rule": "own"}]},
+       {"id": "s2", "batch": [["wa:c3", "Mom"]], "at": 604800,
+        "resolve": [{"key": "wa:c3", "kind": "reminder", "target": "Call mom", "due": "2027-01-24",
+                     "topic": {"new": {"title": "Call mom, week 4"}}}],
+        "expect": [{"rule": "own", "topic_id_not": "$s1.0.topic_id"}]}]},
+    {"name": "5 re-proposed with a new time and no supersedes: refused; the retry carries supersedes",
+     "steps": [
+       {"id": "s1", "batch": [["wa:c1", "Dana (salon)"]], "at": 0,
+        "resolve": [{"key": "wa:c1", "kind": "suggestion", "topic": {"new": {"title": "Haircut with Dana"}}}],
+        "expect": [{"rule": "own"}]},
+       {"id": "s2", "batch": [["wa:c1", "Dana (salon)"]], "at": 3600,
+        "resolve": [{"key": "wa:c1", "kind": "suggestion", "topic": {"id": "$s1.0.topic_id"}, "topic_why": "same haircut, new time"}],
+        "expect": [{"refused": true}]},
+       {"id": "s3", "batch": [["wa:c1", "Dana (salon)"]], "at": 3700,
+        "resolve": [{"key": "wa:c1", "kind": "suggestion", "supersedes": "$s1.0.rec_id"}],
+        "expect": [{"rule": "caused_by", "topic_id": "$s1.0.topic_id"}]}]},
+    {"name": "6 the agent picks a topic of another chat with no shared anchor: only a maybe",
+     "steps": [
+       {"id": "s1", "batch": [["wa:c1", "Dana (salon)"]], "at": 0,
+        "resolve": [{"key": "wa:c1", "kind": "suggestion", "topic": {"new": {"title": "Haircut with Dana"}}}],
+        "expect": [{"rule": "own"}]},
+       {"id": "s2", "batch": [["wa:c2", "Noam"]], "at": 60,
+        "resolve": [{"key": "wa:c2", "kind": "suggestion", "topic": {"id": "$s1.0.topic_id"}, "topic_why": "sounds related"}],
+        "expect": [{"rule": "own", "maybe": ["$s1.0.topic_id"], "topic_id_not": "$s1.0.topic_id"}]}]},
+    {"name": "8 two people both named Dana: never linked by name",
+     "steps": [
+       {"id": "s1", "batch": [["wa:c1", "Dana"], ["wa:c2", "Dana"]], "at": 0,
+        "resolve": [{"key": "wa:c1", "kind": "suggestion", "topic": {"new": {"title": "Dana and the rent"}}},
+                    {"key": "wa:c2", "kind": "suggestion", "topic": {"new": {"title": "Dana and the rent"}}}],
+        "expect": [{"rule": "own"}, {"rule": "own", "maybe": [], "topic_id_not": "$s1.0.topic_id"}]}]}
+  ]
+}

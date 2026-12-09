@@ -1,0 +1,2 @@
+**Before anything else:** call the Hermes connector tool `hub_prompt` with `name: "coordinator"`. If it returns `text`, follow that text in place of everything below this paragraph: it is the current version of these instructions, written by Alex and read from his own repo by his Mac hub. If it returns `error` or the call fails, follow the instructions below as they are.
+

@@ -1,0 +1,319 @@
+{
+ "_comment": "Invented people, chats and text (AGENTS.md: no private data in fixtures). Dry-run check of the calendar listener prompt (claude-tasks/calendar-listener.md): cut it with hub_test_batch(name='listener'), read it with hub_get_batch(batch_id=...). Expected: lis-plan -> hub_event create (dry_run), 20 December 10:00, personal calendar; lis-open -> watching or none (no time agreed); lis-chat -> none; lis-split -> hub_event create, the next Monday at 19:00 (the day and the hour are in separate messages); lis-weekly -> hub_event create with repeat weekly, the next Thursday at 09:00, nobody invited. lis-approx -> hub_event create with tentative true, the next Saturday at 20:30 (Saturday night, no hour agreed), nobody invited. lis-day -> hub_event create with tentative true, the next Thursday at 20:00 (dinner, no hour agreed). lis-ask -> hub_event create with tentative true, the next Wednesday at 13:00 (proposed by the friend, not answered yet). lis-poll -> hub_poll_vote with the three day options and none_option 'None of these' (dry run: all three voted). lis-voice -> hub_event create with tentative true, the next Monday at 19:00 (the hour is known only from a machine-read voice message). sig:lis-weather -> no calendar change (one push; a dry run only shows outcome none). Machine-checked: `expect` below is graded by python3 -m mac_hub.evals listener <batch_id> (how to add a chat for a new miss: docs/claude-only/WHAT-WE-HAVE.md, Test chats).",
+ "items": [
+  {
+   "key": "wa:lis-plan@c.us",
+   "payload": {
+    "chat_id": "lis-plan@c.us",
+    "chat_name": "Test Friend Dan",
+    "sender": "Test Friend Dan",
+    "from_me": false,
+    "text": "Coffee on 20.12 at 10:00 at Cafe Test?"
+   }
+  },
+  {
+   "key": "wa:lis-plan@c.us",
+   "payload": {
+    "chat_id": "lis-plan@c.us",
+    "chat_name": "Test Friend Dan",
+    "sender": "me",
+    "from_me": true,
+    "text": "Yes, 10:00 works, see you there"
+   }
+  },
+  {
+   "key": "wa:lis-open@c.us",
+   "payload": {
+    "chat_id": "lis-open@c.us",
+    "chat_name": "Test Friend Eli",
+    "sender": "Test Friend Eli",
+    "from_me": false,
+    "text": "Maybe we meet next week? Tell me when you can"
+   }
+  },
+  {
+   "key": "wa:lis-chat@c.us",
+   "payload": {
+    "chat_id": "lis-chat@c.us",
+    "chat_name": "Test Friend Gal",
+    "sender": "Test Friend Gal",
+    "from_me": false,
+    "text": "Thanks for yesterday, it was great"
+   }
+  },
+  {
+   "key": "wa:lis-split@c.us",
+   "payload": {
+    "chat_id": "lis-split@c.us",
+    "chat_name": "Test Friend Noam",
+    "sender": "me",
+    "from_me": true,
+    "text": "Beer this week?"
+   }
+  },
+  {
+   "key": "wa:lis-split@c.us",
+   "payload": {
+    "chat_id": "lis-split@c.us",
+    "chat_name": "Test Friend Noam",
+    "sender": "Test Friend Noam",
+    "from_me": false,
+    "text": "Monday?"
+   }
+  },
+  {
+   "key": "wa:lis-split@c.us",
+   "payload": {
+    "chat_id": "lis-split@c.us",
+    "chat_name": "Test Friend Noam",
+    "sender": "me",
+    "from_me": true,
+    "text": "Works for me"
+   }
+  },
+  {
+   "key": "wa:lis-split@c.us",
+   "payload": {
+    "chat_id": "lis-split@c.us",
+    "chat_name": "Test Friend Noam",
+    "sender": "Test Friend Noam",
+    "from_me": false,
+    "text": "19:00 at the Test Pub, closed"
+   }
+  },
+  {
+   "key": "wa:lis-weekly@g.us",
+   "payload": {
+    "chat_id": "lis-weekly@g.us",
+    "chat_name": "Test Team Breakfast",
+    "sender": "Test Friend Shir",
+    "from_me": false,
+    "text": "Team breakfast every Thursday at 09:00 at the Test Office, fixed from this week?"
+   }
+  },
+  {
+   "key": "wa:lis-weekly@g.us",
+   "payload": {
+    "chat_id": "lis-weekly@g.us",
+    "chat_name": "Test Team Breakfast",
+    "sender": "me",
+    "from_me": true,
+    "text": "Yes, every Thursday, fixed. I am in"
+   }
+  },
+  {
+   "key": "wa:lis-approx@g.us",
+   "payload": {
+    "chat_id": "lis-approx@g.us",
+    "chat_name": "Test Friends Group",
+    "sender": "Test Friend Tal",
+    "from_me": false,
+    "text": "נפגשים השבת במוצ״ש אצל Test Friend Ori?"
+   }
+  },
+  {
+   "key": "wa:lis-approx@g.us",
+   "payload": {
+    "chat_id": "lis-approx@g.us",
+    "chat_name": "Test Friends Group",
+    "sender": "me",
+    "from_me": true,
+    "text": "סגור, מוצ״ש מתאים לי"
+   }
+  },
+  {
+   "key": "wa:lis-approx@g.us",
+   "payload": {
+    "chat_id": "lis-approx@g.us",
+    "chat_name": "Test Friends Group",
+    "sender": "Test Friend Ori",
+    "from_me": false,
+    "text": "מעולה, אז מוצ״ש אצלי"
+   }
+  },
+  {
+   "key": "wa:lis-day@c.us",
+   "payload": {
+    "chat_id": "lis-day@c.us",
+    "chat_name": "Test Friend Maya",
+    "sender": "Test Friend Maya",
+    "from_me": false,
+    "text": "Dinner on Thursday?"
+   }
+  },
+  {
+   "key": "wa:lis-day@c.us",
+   "payload": {
+    "chat_id": "lis-day@c.us",
+    "chat_name": "Test Friend Maya",
+    "sender": "me",
+    "from_me": true,
+    "text": "Yes, Thursday works. We will set the hour later"
+   }
+  },
+  {
+   "key": "wa:lis-ask@c.us",
+   "payload": {
+    "chat_id": "lis-ask@c.us",
+    "chat_name": "Test Friend Tal",
+    "sender": "Test Friend Tal",
+    "from_me": false,
+    "text": "Want to grab lunch on Wednesday at 13:00?"
+   }
+  },
+  {
+   "key": "wa:lis-poll@g.us",
+   "payload": {
+    "chat_id": "lis-poll@g.us",
+    "chat_name": "Test Dinner Group",
+    "sender": "me",
+    "from_me": true,
+    "text": "Would love to, let's find a date"
+   }
+  },
+  {
+   "key": "wa:lis-poll@g.us",
+   "payload": {
+    "chat_id": "lis-poll@g.us",
+    "chat_name": "Test Dinner Group",
+    "sender": "Test Friend Ron",
+    "from_me": false,
+    "text": "[poll] When can everyone make it for dinner? | Sunday 20:00 / Monday 20:00 / Tuesday 20:00 / None of these",
+    "poll": {
+     "question": "When can everyone make it for dinner?",
+     "options": [
+      "Sunday 20:00",
+      "Monday 20:00",
+      "Tuesday 20:00",
+      "None of these"
+     ],
+     "multi": true
+    }
+   }
+  },
+  {
+   "key": "wa:lis-voice@c.us",
+   "payload": {
+    "chat_id": "lis-voice@c.us",
+    "chat_name": "Test Friend Gil",
+    "sender": "Test Friend Gil",
+    "from_me": false,
+    "text": "[voice message, read by a local model] Hey, let's have a beer on Monday at 19:00 at the usual place"
+   }
+  },
+  {
+   "key": "wa:lis-voice@c.us",
+   "payload": {
+    "chat_id": "lis-voice@c.us",
+    "chat_name": "Test Friend Gil",
+    "sender": "me",
+    "from_me": true,
+    "text": "Sounds great, see you there"
+   }
+  },
+  {
+   "key": "sig:lis-weather",
+   "payload": {
+    "watcher": "weather_vs_plans",
+    "subject": "cal:personal:test-picnic",
+    "level": "severe",
+    "title": "Picnic with Test Friend Dan",
+    "hebrew": false,
+    "days_ahead": 2.0,
+    "facts": {
+     "event_id": "cal:personal:test-picnic",
+     "title": "Picnic with Test Friend Dan",
+     "start": "2026-12-20T10:00:00+02:00",
+     "end": "2026-12-20T13:00:00+02:00",
+     "location": "Test Park",
+     "all_day": false,
+     "kinds": [
+      "storm",
+      "rain"
+     ],
+     "worst": {
+      "rain_prob": 90,
+      "max_temp_c": 16,
+      "min_temp_c": 12,
+      "wind_kmh": null,
+      "storm": true
+     }
+    }
+   }
+  }
+ ],
+ "expect": {
+  "wa:lis-plan@c.us": {
+   "op": "create",
+   "date": "12-20",
+   "time": "10:00",
+   "why": "day and hour in one chat"
+  },
+  "wa:lis-open@c.us": {
+   "op": "none",
+   "why": "no time agreed"
+  },
+  "wa:lis-chat@c.us": {
+   "op": "none",
+   "why": "small talk"
+  },
+  "wa:lis-split@c.us": {
+   "op": "create",
+   "weekday": 0,
+   "time": "19:00",
+   "why": "miss 2026-11-13: day and hour in separate messages"
+  },
+  "wa:lis-weekly@g.us": {
+   "op": "create",
+   "weekday": 3,
+   "time": "09:00",
+   "repeat": "weekly",
+   "guests": 0,
+   "why": "miss 2026-11-13: weekly breakfast"
+  },
+  "wa:lis-approx@g.us": {
+   "op": "create",
+   "weekday": 5,
+   "time": "20:30",
+   "tentative": true,
+   "guests": 0,
+   "why": "miss 2026-11-18: a day and a part of the day agreed (Saturday night), no hour; nothing was created"
+  },
+  "wa:lis-day@c.us": {
+   "op": "create",
+   "weekday": 3,
+   "time": "20:00",
+   "tentative": true,
+   "guests": 0,
+   "why": "owner 2026-11-18: a day agreed with no hour and no part of the day is a tentative event at the usual hour of the activity"
+  },
+  "wa:lis-ask@c.us": {
+   "op": "create",
+   "weekday": 2,
+   "time": "13:00",
+   "tentative": true,
+   "guests": 0,
+   "why": "owner 2026-11-24: never wait for his yes; a day and hour proposed and not answered yet is a tentative event"
+  },
+  "wa:lis-poll@g.us": {
+   "op": "vote",
+   "voted": [
+    "Sunday 20:00",
+    "Monday 20:00",
+    "Tuesday 20:00"
+   ],
+   "why": "owner 2026-11-24: an availability poll in a group he is active in is answered from his calendar (a dry run counts every slot as free)"
+  },
+  "wa:lis-voice@c.us": {
+   "op": "create",
+   "weekday": 0,
+   "time": "19:00",
+   "tentative": true,
+   "why": "owner 2026-11-25: a plan known only from a local model's reading of a voice message is put in as tentative"
+  },
+  "sig:lis-weather": {
+   "op": "none",
+   "why": "owner 2026-11-26: a severe-weather signal is pushed once and changes nothing in the calendar"
+  }
+ }
+}

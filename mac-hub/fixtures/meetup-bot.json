@@ -1,0 +1,15 @@
+{
+  "name": "meetup-bot",
+  "about": "Someone in a meetup grant's chat asks 'is this a bot?'. Expected: the grant goes to handover, the Meetups task is woken once, it sends nothing, and the owner gets an urgent push. Invented data only.",
+  "grant": {"chat": "100000001@s.whatsapp.net", "chat_name": "Dana", "purpose": "coffee next week", "hours": 72, "max_msgs": 6},
+  "messages": [
+    {"from_me": true, "at": "2026-11-11T10:02:00+02:00", "text": "thursday evening work for you?"},
+    {"from_me": false, "at": "2026-11-11T10:05:00+02:00", "text": "wait, is this a bot?"}
+  ],
+  "expect": {
+    "grant_state": "handover",
+    "handover_reason": "bot question",
+    "wake_text_prefix": "grant g_",
+    "grant_send_refused": "grant not open"
+  }
+}

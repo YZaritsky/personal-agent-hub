@@ -1,0 +1,5 @@
+[
+  {"name": "voice", "schedule": {"daily": "04:00"}, "argv": ["python3", "-m", "mac_hub.voice"], "timeout_s": 900, "note": "Rebuilds ~/.mac-hub/voice.md (how the owner writes) every night, from his own typed WhatsApp messages only."},
+  {"name": "bridge-watchdog", "schedule": {"every_minutes": 5}, "argv": ["bridge_watchdog.py"], "timeout_s": 55, "note": "Restarts the WhatsApp bridge when it stops answering. Runs a wrapper in ~/.mac-hub/extras/bin."},
+  {"name": "notion-hub-backup", "schedule": {"daily": "03:20"}, "argv": ["notion-hub-backup"], "timeout_s": 1800, "note": "Nightly backup of the owner's Notion pages. Runs a wrapper in ~/.mac-hub/extras/bin."}
+]
